@@ -9,11 +9,17 @@ def pixelate(cover_path, pixelated_path, size):
     """
 
     filename = os.path.splitext(os.path.basename(cover_path))[0]
+    out_path = os.path.join(pixelated_path, filename) + '.jpg'
+
+    if os.path.exists(out_path):
+        print(f'Skipping {cover_path}')
+        return
+
     print(f'Pixelating {cover_path}')
 
     img = cv2.imread(cover_path)
     resized = cv2.resize(img, (size, size), interpolation=cv2.INTER_AREA)
-    cv2.imwrite(os.path.join(pixelated_path, filename) + '.jpg', resized)
+    cv2.imwrite(out_path, resized)
 
 if __name__ == '__main__':
     covers_path = sys.argv[1]
