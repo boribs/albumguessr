@@ -1,0 +1,126 @@
+:root {
+    --gray: rgb(85, 85, 85);
+}
+
+body {
+    margin: 0;
+    padding: 0;
+}
+
+.w-100 {
+    width: 100%;
+}
+
+.vh-100 {
+    height: 100vh;
+}
+
+.d-flex {
+    display: flex;
+}
+
+.flex-column {
+    flex-direction: column;
+}
+
+.flex-1 {
+    flex: 1;
+}
+
+.justify-center {
+    justify-content: center;
+}
+
+.m-1 {
+    margin-top: 1.5rem;
+}
+
+.box {
+    width: 100px;
+    height: 100px;
+    background: red;
+}
+
+.w-cover {
+    width: calc(min(40vw, 60vh));
+    min-width: 300px;
+}
+
+#cover {
+    aspect-ratio: 1;
+    image-rendering: crisp-edges;
+    display: block;
+}
+
+#input-div {
+    min-width: 0 !important;
+    flex: 1 1 auto !important;
+}
+
+input[type="text"] {
+    box-sizing: border-box;
+
+    border: none;
+    border-bottom: 2px solid gray;
+
+    font-size: 2rem;
+    color: var(--gray);
+    width: 100%;
+}
+
+input[type="text"]:focus {
+    outline: none;
+    color: black;
+    border-bottom: 2px solid black;
+}
+
+p {
+    font-size: 2.5rem;
+    margin: 0;
+    padding: 0;
+}
+
+#submit {
+    -webkit-user-select: none;
+    user-select: none;
+    color: black;
+    margin: 0 1rem 0 2rem;
+}
+
+#submit:hover {
+    cursor: pointer;
+}
+
+#submit:active {
+    color: var(--gray);
+}
+
+@media (max-width: 1200px) {
+    .w-cover {
+        width: 45vw;
+    }
+}
+
+@media (max-width: 1000px) {
+    .w-cover {
+        width: 55vw;
+    }
+}
+
+@media (max-width: 800px) {
+    .w-cover {
+        width: 65vw;
+    }
+
+    input[type="text"] {
+        font-size: 1.6rem;
+    }
+
+    #submit {
+        margin: 0 1rem 0 1rem;
+    }
+
+    p {
+        font-size: 2rem;
+    }
+}
