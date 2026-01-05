@@ -1,0 +1,58 @@
+const NAME_THRESHOLD = 3;
+var albumName = "dawn fm";
+
+document.getElementById("submit").onclick = submit;
+const textInput = document.getElementById("input");
+
+textInput.addEventListener("keydown", (event) => {
+    if (event.key === "Enter") {
+        submit();
+    }
+});
+
+/**
+ * Submits the user's input. If correct, advances to the next round, otherwise
+ * informs the user is wrong.
+ */
+function submit() {
+    const comp = checkSimilarity(textInput.value.trim(), albumName);
+    if (comp < NAME_THRESHOLD) {
+        nextAlbum();
+    } else {
+        displayError();
+    }
+}
+
+/**
+ * Checks how similar strings `a` and `b` are.
+ *
+ * @param {string} a
+ * @param {string} b
+ * @return {number}
+ */
+function checkSimilarity(a, b) {
+    const A = a.toUpperCase().replaceAll(" ", "");
+    const B = b.toUpperCase().replaceAll(" ", "");
+
+    /**
+     * Levenshtein distance
+     * https://www.digitalocean.com/community/tutorials/levenshtein-distance-python
+     *
+     * Initial values for i and j must be the lengths of the strings A and B, respectively
+     * @param {number} i
+     * @param {number} j
+     * @return {number}
+     */
+    function D(i, j) {
+        if (j === 0) { return i; }
+        if (i === 0) { return j; }
+        if (A[i] === B[j]) { return D(i - 1, j - 1); }
+        return 1 + Math.min(
+            D(i - 1, j),
+            D(i, j - 1),
+            D(i - 1, j - 1),
+        );
+    }
+
+    return D(A.length - 1, B.length - 1);
+}
