@@ -11,6 +11,7 @@ const cover = document.getElementById("cover");
 const endMessage = document.getElementById("done-msg");
 const inputSubmitDiv = document.getElementById("input-submit-div");
 const streakCounter = document.getElementById("streak-counter");
+const livesCounter = document.getElementById("lives-counter");
 
 document.getElementById("submit").onclick = submit;
 textInput.addEventListener("keydown", (event) => {
@@ -24,6 +25,7 @@ var albumName = null;
 var albums = null;
 var failed = false;
 var streak = 0;
+var lives = 3;
 
 fetch(location.origin + "/covers/covers.json")
     .then(re => re.json())
@@ -54,7 +56,7 @@ function submit() {
     if (comp < NAME_THRESHOLD) {
         nextAlbum();
     } else {
-        failed = true;
+        failed = (--lives) == 0;
         displayError();
     }
 }
@@ -74,7 +76,14 @@ function displayError() {
     };
 
     inputSubmitDiv.animate(WIGGLE, WIGGLE_TIMING);
-    displayEnd(false);
+    livesCounter.innerHTML = "";
+    for (var i = 0; i < lives; ++i) {
+        livesCounter.innerHTML += "| ";
+    }
+
+    if (failed) {
+        displayEnd(false);
+    }
 }
 
 /**
