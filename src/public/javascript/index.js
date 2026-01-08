@@ -1,18 +1,26 @@
-const NAME_THRESHOLD = 3;
-var albumName = null;
-var albums = null;
-var animationPlaying = false;
+const textInput = document.getElementById("input");
+const cover = document.getElementById("cover");
 
 document.getElementById("submit").onclick = submit;
-const textInput = document.getElementById("input");
-
 textInput.addEventListener("keydown", (event) => {
     if (event.key === "Enter") {
         submit();
     }
 });
 
-const cover = document.getElementById("cover");
+const NAME_THRESHOLD = 3;
+var albumName = null;
+var albums = null;
+var animationPlaying = false;
+
+fetch(location.origin + "/covers/covers.json")
+    .then(re => re.json())
+    .then(json => {
+        shuffle(json);
+        albums = json;
+        nextAlbum();
+    });
+
 
 /**
  * Submits the user's input. If correct, advances to the next round, otherwise
@@ -141,11 +149,3 @@ function shuffle(array) {
         [array[currentIndex], array[randomIndex]] = [array[randomIndex], array[currentIndex]];
     }
 }
-
-fetch(location.origin + "/covers/covers.json")
-    .then(re => re.json())
-    .then(json => {
-        shuffle(json);
-        albums = json;
-        nextAlbum();
-    });
