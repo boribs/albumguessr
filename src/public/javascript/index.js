@@ -24,6 +24,23 @@ function submit() {
 }
 
 /**
+ * Displays the error animation.
+ */
+function displayError() {
+    const WIGGLE = [
+        { translate: "1rem 0" },
+        { translate: "-1rem 0" },
+        { translate: "0 0" },
+    ];
+    const WIGGLE_TIMING = {
+        duration: 200,
+        iterations: 1,
+    };
+
+    document.getElementById("input-submit-div").animate(WIGGLE, WIGGLE_TIMING);
+}
+
+/**
  * Checks how similar strings `a` and `b` are.
  *
  * @param {string} a
