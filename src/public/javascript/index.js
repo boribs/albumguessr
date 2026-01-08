@@ -1,5 +1,14 @@
+const FAIL_MESSAGES = [
+    "Mmm ok",
+    "You tried",
+    "Next time",
+    "Hmm",
+    ":/",
+];
+
 const textInput = document.getElementById("input");
 const cover = document.getElementById("cover");
+const endMessage = document.getElementById("done-msg");
 
 document.getElementById("submit").onclick = submit;
 textInput.addEventListener("keydown", (event) => {
@@ -11,7 +20,7 @@ textInput.addEventListener("keydown", (event) => {
 const NAME_THRESHOLD = 3;
 var albumName = null;
 var albums = null;
-var animationPlaying = false;
+var failed = false;
 
 fetch(location.origin + "/covers/covers.json")
     .then(re => re.json())
@@ -27,7 +36,7 @@ fetch(location.origin + "/covers/covers.json")
  * informs the user is wrong.
  */
 function submit() {
-    if (animationPlaying) {
+    if (failed) {
         return;
     }
 
@@ -42,6 +51,7 @@ function submit() {
     if (comp < NAME_THRESHOLD) {
         nextAlbum();
     } else {
+        failed = true;
         displayError();
     }
 }
@@ -61,14 +71,21 @@ function displayError() {
     };
 
     document.getElementById("input-submit-div").animate(WIGGLE, WIGGLE_TIMING);
+    displayEnd(false);
 }
 
 /**
  * Shows the "Nice" message at the end.
+ *
+ * @param {boolean} win
  */
-function displayEnd() {
+function displayEnd(win) {
+    if (!win) {
+        endMessage.children[0].innerHTML = FAIL_MESSAGES[Math.floor(Math.random() * FAIL_MESSAGES.length)];
+    }
+
     cover.style.opacity = 0;
-    document.getElementById("done-msg").style.opacity = 1;
+    endMessage.style.opacity = 1;
 }
 
 /**
@@ -111,7 +128,7 @@ function checkSimilarity(a, b) {
 function nextAlbum() {
     const albumData = albums.pop();
     if (!albumData) {
-        displayEnd();
+        displayEnd(true);
         return;
     }
 
