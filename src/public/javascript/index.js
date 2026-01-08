@@ -105,13 +105,14 @@ function nextAlbum() {
         iterations: 1,
     };
 
+    document.getElementById("input").value = "";
+
     const cover = document.getElementById("cover");
     cover.animate(FADEOUTIN, TIMING);
 
     setTimeout(() => {
         cover.src = location.origin + "/covers/pixelated/" + albumData.filename;
         albumName = albumData.name;
-        document.getElementById("input").value = "";
     }, TIMING.duration / 2);
 }
 
