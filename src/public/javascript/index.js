@@ -16,7 +16,11 @@ textInput.addEventListener("keydown", (event) => {
  * informs the user is wrong.
  */
 function submit() {
-    const comp = checkSimilarity(textInput.value.trim(), albumName);
+
+    const input = textInput.value.trim();
+    if (input.length === 0) {
+        return;
+    }
     if (comp < NAME_THRESHOLD) {
         nextAlbum();
     } else {
