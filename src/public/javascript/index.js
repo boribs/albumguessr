@@ -12,6 +12,8 @@ textInput.addEventListener("keydown", (event) => {
     }
 });
 
+const cover = document.getElementById("cover");
+
 /**
  * Submits the user's input. If correct, advances to the next round, otherwise
  * informs the user is wrong.
@@ -105,9 +107,7 @@ function nextAlbum() {
         iterations: 1,
     };
 
-    document.getElementById("input").value = "";
-
-    const cover = document.getElementById("cover");
+    textInput.value = "";
     cover.animate(FADEOUTIN, TIMING);
 
     setTimeout(() => {
