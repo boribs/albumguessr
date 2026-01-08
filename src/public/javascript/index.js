@@ -56,6 +56,14 @@ function displayError() {
 }
 
 /**
+ * Shows the "Nice" message at the end.
+ */
+function displayEnd() {
+    cover.style.opacity = 0;
+    document.getElementById("done-msg").style.opacity = 1;
+}
+
+/**
  * Checks how similar strings `a` and `b` are.
  *
  * @param {string} a
@@ -95,7 +103,7 @@ function checkSimilarity(a, b) {
 function nextAlbum() {
     const albumData = albums.pop();
     if (!albumData) {
-        // displayEnd();
+        displayEnd();
         return;
     }
 
