@@ -9,7 +9,8 @@ const FAIL_MESSAGES = [
 const textInput = document.getElementById("input");
 const cover = document.getElementById("cover");
 const endMessage = document.getElementById("done-msg");
-const inputSubmitDiv = document.getElementById("input-submit-div")
+const inputSubmitDiv = document.getElementById("input-submit-div");
+const streakCounter = document.getElementById("streak-counter");
 
 document.getElementById("submit").onclick = submit;
 textInput.addEventListener("keydown", (event) => {
@@ -22,6 +23,7 @@ const NAME_THRESHOLD = 3;
 var albumName = null;
 var albums = null;
 var failed = false;
+var streak = 0;
 
 fetch(location.origin + "/covers/covers.json")
     .then(re => re.json())
@@ -88,6 +90,7 @@ function displayEnd(win) {
     cover.style.opacity = 0;
     endMessage.style.opacity = 1;
     inputSubmitDiv.style.opacity = 0;
+    streakCounter.style.opacity = 0;
 }
 
 /**
@@ -133,6 +136,9 @@ function nextAlbum() {
         displayEnd(true);
         return;
     }
+
+    endMessage.children[0].innerHTML = ++streak;
+    streakCounter.innerHTML = streak;
 
     const FADEOUTIN = [
         { opacity: 1 },
