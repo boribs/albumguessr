@@ -50,6 +50,21 @@ body {
     aspect-ratio: 1;
     image-rendering: crisp-edges;
     display: block;
+    transition: opacity 0.3s;
+}
+
+#done-msg {
+    text-align: center;
+    align-content: center;
+
+    font-size: 4rem;
+
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+
+    opacity: 0;
 }
 
 #input-div {
