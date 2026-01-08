@@ -112,7 +112,7 @@ function nextAlbum() {
         cover.src = location.origin + "/covers/pixelated/" + albumData.filename;
         albumName = albumData.name;
         document.getElementById("input").value = "";
-    }, 150);
+    }, TIMING.duration / 2);
 }
 
 /**
