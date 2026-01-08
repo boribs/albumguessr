@@ -9,6 +9,7 @@ const FAIL_MESSAGES = [
 const textInput = document.getElementById("input");
 const cover = document.getElementById("cover");
 const endMessage = document.getElementById("done-msg");
+const inputSubmitDiv = document.getElementById("input-submit-div")
 
 document.getElementById("submit").onclick = submit;
 textInput.addEventListener("keydown", (event) => {
@@ -70,7 +71,7 @@ function displayError() {
         iterations: 1,
     };
 
-    document.getElementById("input-submit-div").animate(WIGGLE, WIGGLE_TIMING);
+    inputSubmitDiv.animate(WIGGLE, WIGGLE_TIMING);
     displayEnd(false);
 }
 
@@ -81,11 +82,12 @@ function displayError() {
  */
 function displayEnd(win) {
     if (!win) {
-        endMessage.children[0].innerHTML = FAIL_MESSAGES[Math.floor(Math.random() * FAIL_MESSAGES.length)];
+        endMessage.children[1].innerHTML = FAIL_MESSAGES[Math.floor(Math.random() * FAIL_MESSAGES.length)];
     }
 
     cover.style.opacity = 0;
     endMessage.style.opacity = 1;
+    inputSubmitDiv.style.opacity = 0;
 }
 
 /**
