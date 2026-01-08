@@ -1,5 +1,6 @@
 const NAME_THRESHOLD = 3;
-var albumName = "dawn fm";
+var albumName = null;
+var albums = null;
 
 document.getElementById("submit").onclick = submit;
 const textInput = document.getElementById("input");
@@ -17,7 +18,7 @@ textInput.addEventListener("keydown", (event) => {
 function submit() {
     const comp = checkSimilarity(textInput.value.trim(), albumName);
     if (comp < NAME_THRESHOLD) {
-        nextAlbum();
+        switchAlbum(albums.pop());
     } else {
         displayError();
     }
@@ -73,3 +74,42 @@ function checkSimilarity(a, b) {
 
     return D(A.length - 1, B.length - 1);
 }
+
+/**
+ * Displays the seleted album on the DOM.
+ *
+ * @typedef {Object} AlbumData
+ * @property {string} filename
+ * @property {string} name
+ *
+ * @param {AlbumData} albumData
+ */
+function nextAlbum(albumData) {
+    document.getElementById("cover").src = location.origin + "/covers/pixelated/" + albumData.filename;
+    albumName = albumData.name;
+}
+
+/**
+ * Shuffles the passed array.
+ * https://stackoverflow.com/questions/2450954/how-to-randomize-shuffle-a-javascript-array
+ *
+ * @param {Array} array
+ */
+function shuffle(array) {
+    let currentIndex = array.length;
+
+    while (currentIndex != 0) {
+        let randomIndex = Math.floor(Math.random() * currentIndex);
+        currentIndex--;
+
+        [array[currentIndex], array[randomIndex]] = [array[randomIndex], array[currentIndex]];
+    }
+}
+
+fetch(location.origin + "/covers/covers.json")
+    .then(re => re.json())
+    .then(json => {
+        shuffle(json);
+        albums = json;
+        switchAlbum(albums.pop());
+    });
