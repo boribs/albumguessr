@@ -85,7 +85,7 @@ body {
     transition: opacity 0.3s;
 }
 
-#live-counter {
+#lives-counter {
     right: 1rem;
     bottom: 1rem;
 }
