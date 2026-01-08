@@ -18,7 +18,7 @@ textInput.addEventListener("keydown", (event) => {
 function submit() {
     const comp = checkSimilarity(textInput.value.trim(), albumName);
     if (comp < NAME_THRESHOLD) {
-        switchAlbum(albums.pop());
+        nextAlbum();
     } else {
         displayError();
     }
@@ -76,17 +76,18 @@ function checkSimilarity(a, b) {
 }
 
 /**
- * Displays the seleted album on the DOM.
- *
- * @typedef {Object} AlbumData
- * @property {string} filename
- * @property {string} name
- *
- * @param {AlbumData} albumData
+ * Switches to the next album.
  */
-function nextAlbum(albumData) {
+function nextAlbum() {
+    const albumData = albums.pop();
+    if (!albumData) {
+        // displayEnd();
+        return;
+    }
+
     document.getElementById("cover").src = location.origin + "/covers/pixelated/" + albumData.filename;
     albumName = albumData.name;
+    document.getElementById("input").value = "";
 }
 
 /**
@@ -111,5 +112,5 @@ fetch(location.origin + "/covers/covers.json")
     .then(json => {
         shuffle(json);
         albums = json;
-        switchAlbum(albums.pop());
+        nextAlbum();
     });
