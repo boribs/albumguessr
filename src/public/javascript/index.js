@@ -28,6 +28,8 @@ function submit() {
         return;
     }
 
+    textInput.value = "";
+
     const comp = checkSimilarity(input, albumName);
     if (comp < NAME_THRESHOLD) {
         nextAlbum();
@@ -107,7 +109,6 @@ function nextAlbum() {
         iterations: 1,
     };
 
-    textInput.value = "";
     cover.animate(FADEOUTIN, TIMING);
 
     setTimeout(() => {
