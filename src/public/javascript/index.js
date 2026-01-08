@@ -1,6 +1,7 @@
 const NAME_THRESHOLD = 3;
 var albumName = null;
 var albums = null;
+var animationPlaying = false;
 
 document.getElementById("submit").onclick = submit;
 const textInput = document.getElementById("input");
@@ -16,11 +17,16 @@ textInput.addEventListener("keydown", (event) => {
  * informs the user is wrong.
  */
 function submit() {
+    if (animationPlaying) {
+        return;
+    }
 
     const input = textInput.value.trim();
     if (input.length === 0) {
         return;
     }
+
+    const comp = checkSimilarity(input, albumName);
     if (comp < NAME_THRESHOLD) {
         nextAlbum();
     } else {
@@ -89,9 +95,24 @@ function nextAlbum() {
         return;
     }
 
-    document.getElementById("cover").src = location.origin + "/covers/pixelated/" + albumData.filename;
-    albumName = albumData.name;
-    document.getElementById("input").value = "";
+    const FADEOUTIN = [
+        { opacity: 1 },
+        { opacity: 0 },
+        { opacity: 1 },
+    ];
+    const TIMING = {
+        duration: 300,
+        iterations: 1,
+    };
+
+    const cover = document.getElementById("cover");
+    cover.animate(FADEOUTIN, TIMING);
+
+    setTimeout(() => {
+        cover.src = location.origin + "/covers/pixelated/" + albumData.filename;
+        albumName = albumData.name;
+        document.getElementById("input").value = "";
+    }, 0);
 }
 
 /**
