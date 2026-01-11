@@ -114,26 +114,28 @@ function checkSimilarity(a, b) {
     const B = b.toUpperCase().replaceAll(" ", "");
 
     /**
-     * Levenshtein distance
+     * Levenshtein distance optimized
      * https://www.digitalocean.com/community/tutorials/levenshtein-distance-python
      *
      * Initial values for i and j must be the lengths of the strings A and B, respectively
      * @param {number} i
      * @param {number} j
+     * @param {number} k
      * @return {number}
      */
-    function D(i, j) {
+    function D(i, j, k) {
+        if (k >= NAME_THRESHOLD) { return NAME_THRESHOLD; }
         if (j === 0) { return i; }
         if (i === 0) { return j; }
-        if (A[i] === B[j]) { return D(i - 1, j - 1); }
+        if (A[i] === B[j]) { return D(i - 1, j - 1, k); }
         return 1 + Math.min(
-            D(i - 1, j),
-            D(i, j - 1),
-            D(i - 1, j - 1),
+            D(i - 1, j, k + 1),
+            D(i, j - 1, k + 1),
+            D(i - 1, j - 1, k + 1),
         );
     }
 
-    return D(A.length - 1, B.length - 1);
+    return D(A.length - 1, B.length - 1, 0);
 }
 
 /**
