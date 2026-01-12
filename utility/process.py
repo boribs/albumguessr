@@ -2,7 +2,7 @@ import cv2
 import sys
 import os
 
-def pixelate(cover_path, pixelated_path, size):
+def pixelate(cover_path: str, pixelated_path: str, size: int):
     """
     Resizes an image to a SIZExSIZE image, giving the `pixelated` effect.
     Stores the resulting image in `pixelated_path`.
