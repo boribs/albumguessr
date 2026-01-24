@@ -1,10 +1,19 @@
 :root {
     --gray: rgb(85, 85, 85);
+    --border-radius: 15px;
 }
 
 body {
     margin: 0;
     padding: 0;
+}
+
+p {
+    font-family: "Lilita One", sans-serif;
+    font-weight: 400;
+    font-style: normal;
+    text-align: center;
+    font-size: 2rem;
 }
 
 .w-100 {
@@ -35,130 +44,40 @@ body {
     margin-top: 1.5rem;
 }
 
-.box {
-    width: 100px;
-    height: 100px;
-    background: red;
+#title-div {
+    margin-bottom: 3rem;
 }
 
-.w-cover {
-    width: calc(min(40vw, 60vh));
-    min-width: 300px;
+#title-div img {
+    width: clamp(340px, 40vw, 30rem);
 }
 
 #cover {
-    aspect-ratio: 1;
-    image-rendering: crisp-edges;
     display: block;
     transition: opacity 0.3s;
+    image-rendering: crisp-edges;
+
+    aspect-ratio: 1;
+    width: clamp(250px, 40vw, min(40vh, 40vw));
 }
 
-#done-msg {
-    text-align: center;
-    align-content: center;
-
-    font-size: 3rem;
-
-    position: absolute;
-    width: 100%;
-    height: 100%;
-    z-index: -1;
-
-    opacity: 0;
+#cover.border {
+    border: 1px solid black;
+    border-radius: var(--border-radius);
 }
 
-#input-div {
-    min-width: 0 !important;
-    flex: 1 1 auto !important;
-}
-
-#input-submit-div {
-    transition: opacity 0.5s;
-}
-
-.floating-h1 {
-    position: absolute;
-
-    margin: 0;
-    padding: 0;
-
-    transition: opacity 0.3s;
-}
-
-#lives-counter {
-    right: 1rem;
-    bottom: 1rem;
-}
-
-#streak-counter {
-    bottom: 1rem;
-    left: 1rem;
-}
-
-input[type="text"] {
+#input {
+    font-size: 1.8rem;
     box-sizing: border-box;
-
-    border: none;
-    border-bottom: 2px solid gray;
-
-    font-size: 2rem;
-    color: var(--gray);
-    width: 100%;
+    padding: 0.5rem 0 0.5rem 1rem;
 }
 
-input[type="text"]:focus {
-    outline: none;
-    color: black;
-    border-bottom: 2px solid black;
+#input-submit-div .border {
+    border: 1px solid black;
+    border-radius: var(--border-radius);
 }
 
-p {
-    font-size: 2.5rem;
-    margin: 0;
-    padding: 0;
-}
-
-#submit {
-    -webkit-user-select: none;
-    user-select: none;
-    color: black;
-    margin: 0 1rem 0 2rem;
-}
-
-#submit:hover {
-    cursor: pointer;
-}
-
-#submit:active {
-    color: var(--gray);
-}
-
-@media (max-width: 1200px) {
-    .w-cover {
-        width: 45vw;
-    }
-}
-
-@media (max-width: 1000px) {
-    .w-cover {
-        width: 55vw;
-    }
-}
-
-@media (max-width: 800px) {
-    .w-cover {
-        width: 65vw;
-    }
-
-    input[type="text"] {
-        font-size: 1.6rem;
-    }
-
-    #submit {
-        margin: 0 1rem 0 1rem;
-    }
-
-    p {
-        font-size: 2rem;
-    }
+#submit p {
+    line-height: 2em;
+    margin-top: 0.5em;
 }
