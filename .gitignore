@@ -1,3 +1,5 @@
 covers/abstract/**
 covers/pixelated/**
 covers/unmodified/**
+covers/covers.json
+.env
