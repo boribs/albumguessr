@@ -6,6 +6,8 @@
 body {
     margin: 0;
     padding: 0;
+    background: #7344A7;
+    background: radial-gradient(at center, #5a3cb6, #0e0119);
 }
 
 p {
@@ -62,7 +64,7 @@ p {
 }
 
 #cover.border {
-    border: 1px solid black;
+    border: 3px solid white;
     border-radius: var(--border-radius);
 }
 
@@ -70,14 +72,23 @@ p {
     font-size: 1.8rem;
     box-sizing: border-box;
     padding: 0.5rem 0 0.5rem 1rem;
+    width: 100%;
 }
 
 #input-submit-div .border {
-    border: 1px solid black;
     border-radius: var(--border-radius);
+    box-shadow: 4px 4px 0px rgba(0, 0, 0, 0.25);
 }
 
 #submit p {
     line-height: 2em;
     margin-top: 0.5em;
+
+    background: #9501FF;
+    background: linear-gradient(160deg, #c666e6, #4749e3);
+
+    color: white;
+    font-weight: bold;
+
+    text-shadow: 2px 3px #5511bb;
 }
