@@ -7,7 +7,12 @@ body {
     margin: 0;
     padding: 0;
     background: #7344A7;
-    background: radial-gradient(at center, #5a3cb6, #0e0119);
+    background: radial-gradient(ellipse at center,
+            #9a4bd9 0%,
+            #732daf 30%,
+            #511c87 55%,
+            #2f0e56 75%,
+            #150625 100%);
 }
 
 p {
