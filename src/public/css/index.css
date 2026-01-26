@@ -52,11 +52,11 @@ p {
 }
 
 #title-div {
-    margin-bottom: 3rem;
+    margin-bottom: 1rem;
 }
 
 #title-div img {
-    width: clamp(340px, 40vw, 30rem);
+    width: clamp(400px, 50vw, 35rem);
 }
 
 #cover {
@@ -67,7 +67,7 @@ p {
     margin-bottom: 2rem;
 
     aspect-ratio: 1;
-    width: clamp(250px, 40vw, min(40vh, 40vw));
+    width: clamp(300px, 40vw, min(40vh, 40vw));
 
     background-image: repeating-conic-gradient(#FFFFFF 0% 25%, #E4E4ED 0% 50%);
     background-position: 0 0, 100% 100%;
