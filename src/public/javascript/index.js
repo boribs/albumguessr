@@ -8,7 +8,7 @@ const FAIL_MESSAGES = [
 
 const textInput = document.getElementById("input");
 const cover = document.getElementById("cover");
-const endMessage = document.getElementById("done-msg");
+const endMessage = document.getElementById("end-msg");
 const inputSubmitDiv = document.getElementById("input-submit-div");
 const streakCounter = document.getElementById("streak-counter");
 const livesCounter = document.getElementById("lives-counter");
@@ -98,8 +98,9 @@ function displayEnd(win) {
 
     cover.style.opacity = 0;
     endMessage.style.opacity = 1;
-    inputSubmitDiv.style.opacity = 0;
-    streakCounter.style.opacity = 0;
+    endMessage.children[0].innerHTML = "STREAK: " + streak;
+    // inputSubmitDiv.style.opacity = 0;
+    // streakCounter.style.opacity = 0;
 }
 
 /**
@@ -148,8 +149,8 @@ function nextAlbum() {
         return;
     }
 
-    endMessage.children[0].innerHTML = ++streak;
-    streakCounter.innerHTML = streak;
+    ++streak;
+    // streakCounter.innerHTML = streak;
 
     const FADEOUTIN = [
         { opacity: 1 },

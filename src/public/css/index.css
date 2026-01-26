@@ -105,3 +105,17 @@ p {
 
     text-shadow: 2px 3px #5511bb;
 }
+
+#end-msg {
+    position: absolute;
+    top: calc(50% - 7rem);
+    opacity: 0;
+    z-index: -1;
+}
+
+#end-msg p {
+    font-size: 3.8rem;
+    color: white;
+    margin-bottom: 0;
+    line-height: 1rem;
+}
