@@ -10,7 +10,7 @@ const NAME_THRESHOLD = 3;
 var albumName = null;
 var albums = null;
 var failed = false;
-var streak = -1;
+var streak = 0;
 var lives = 3;
 
 const textInput = document.getElementById("input");
@@ -41,7 +41,7 @@ function reset() {
     albumName = null;
     albums = null;
     failed = false;
-    streak = -1;
+    streak = 0;
     lives = 3;
 
     endMessage.style.opacity = 0;
@@ -78,6 +78,7 @@ function submit() {
 
     const comp = checkSimilarity(input, albumName);
     if (comp < NAME_THRESHOLD) {
+        ++streak;
         nextAlbum();
     } else {
         failed = (--lives) == 0;
@@ -172,7 +173,6 @@ function nextAlbum() {
         return;
     }
 
-    ++streak;
     // streakCounter.innerHTML = streak;
 
     const FADEOUTIN = [
