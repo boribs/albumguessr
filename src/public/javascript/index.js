@@ -6,6 +6,13 @@ const FAIL_MESSAGES = [
     ":/",
 ];
 
+const NAME_THRESHOLD = 3;
+var albumName = null;
+var albums = null;
+var failed = false;
+var streak = -1;
+var lives = 3;
+
 const textInput = document.getElementById("input");
 const cover = document.getElementById("cover");
 const endMessage = document.getElementById("end-msg");
