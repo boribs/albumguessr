@@ -35,6 +35,25 @@ textInput.addEventListener("keydown", (event) => {
 });
 
 /**
+ * Enables the text input and changes the button's text.
+ * Also triggers fetching the album covers and starting the game.
+ */
+function start() {
+    submitButton.children[0].innerHTML = "SUBMIT";
+    textInput.disabled = false;
+    reset();
+
+    submitButton.onclick = function (_) {
+        if (lives == 0) {
+            reset();
+            // TODO: or done
+        } else {
+            submit();
+        }
+    }
+}
+
+/**
  * Game entrypoint. Sets every parameter to their starting values.
  */
 function reset() {
@@ -57,8 +76,6 @@ function reset() {
             nextAlbum();
         });
 }
-
-reset();
 
 /**
  * Submits the user's input. If correct, advances to the next round, otherwise
