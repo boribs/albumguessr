@@ -119,8 +119,11 @@ function displayEnd(win) {
     cover.style.opacity = 0;
     endMessage.style.opacity = 1;
     endMessage.children[0].innerHTML = "STREAK: " + streak;
-    // inputSubmitDiv.style.opacity = 0;
-    // streakCounter.style.opacity = 0;
+    textInput.style.opacity = 0;
+    submitButton.children[0].innerHTML = "PLAY AGAIN";
+
+    // TODO: add streak counter
+    // TODO: add live counter
 }
 
 /**
