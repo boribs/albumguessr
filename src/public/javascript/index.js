@@ -10,10 +10,17 @@ const textInput = document.getElementById("input");
 const cover = document.getElementById("cover");
 const endMessage = document.getElementById("end-msg");
 const inputSubmitDiv = document.getElementById("input-submit-div");
-const streakCounter = document.getElementById("streak-counter");
-const livesCounter = document.getElementById("lives-counter");
+const submitButton = document.getElementById("submit");
+// const streakCounter = document.getElementById("streak-counter");
 
-document.getElementById("submit").onclick = submit;
+submitButton.onclick = function (_) {
+    if (lives == 0) {
+        reset();
+    } else {
+        submit();
+    }
+}
+
 textInput.addEventListener("keydown", (event) => {
     if (event.key === "Enter") {
         submit();
