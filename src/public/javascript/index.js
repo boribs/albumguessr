@@ -63,7 +63,7 @@ function reset() {
     submitButton.children[0].innerHTML = "SUBMIT";
     endMessage.children[0].innerHTML = "";
 
-    fetch(location.origin + "/covers/covers.json")
+    fetch(location.href + "/covers/covers.json")
         .then(re => re.json())
         .then(json => {
             shuffle(json);
@@ -206,7 +206,7 @@ function nextAlbum() {
     cover.style.opacity = 1;
 
     setTimeout(() => {
-        cover.src = location.origin + "/covers/pixelated/" + albumData.filename;
+        cover.src = location.href + "/covers/pixelated/" + albumData.filename;
         albumName = albumData.name;
     }, TIMING.duration / 2);
 }
