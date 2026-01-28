@@ -176,7 +176,7 @@ function nextAlbum() {
     // streakCounter.innerHTML = streak;
 
     const FADEOUTIN = [
-        { opacity: 1 },
+        { opacity: cover.style.opacity },
         { opacity: 0 },
         { opacity: 1 },
     ];
@@ -186,6 +186,7 @@ function nextAlbum() {
     };
 
     cover.animate(FADEOUTIN, TIMING);
+    cover.style.opacity = 1;
 
     setTimeout(() => {
         cover.src = location.origin + "/covers/pixelated/" + albumData.filename;
