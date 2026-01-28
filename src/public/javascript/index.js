@@ -93,10 +93,6 @@ function displayError() {
     };
 
     inputSubmitDiv.animate(WIGGLE, WIGGLE_TIMING);
-    livesCounter.innerHTML = "";
-    for (var i = 0; i < lives; ++i) {
-        livesCounter.innerHTML += "| ";
-    }
 
     if (failed) {
         displayEnd(false);
