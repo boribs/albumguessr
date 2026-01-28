@@ -4,27 +4,31 @@
     <meta charset="utf-8">
     <link href="./public/css/index.css" rel="stylesheet">
     <title>Album Guessr!</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lilita+One&display=swap" rel="stylesheet">
 </head>
 <body class="w-100 d-flex justify-center">
-    <div class="vh-100 d-flex flex-column justify-center w-cover">
-        <div>
-            <img id="cover" class="w-cover">
+    <div class="vh-100 d-flex flex-column justify-center">
+        <div id="title-div" class="d-flex justify-center">
+            <img src="./public/images/title.png">
         </div>
-        <div id="input-submit-div" class="d-flex m-1">
-            <div id="input-div">
-                <input type="text" id="input" autocomplete="off">
+        <div class="d-flex justify-center">
+            <img id="cover" class="border">
+        </div>
+        <div id="input-submit-div" class="d-flex m-1 flex-column">
+            <div id="input-div" class="d-flex justify-center">
+                <input type="text" class="border" id="input" autocomplete="off" placeholder="Type the album name..." disabled>
             </div>
             <div id="submit">
-                <p>↵</p>
+                <p class="border">PLAY</p>
             </div>
         </div>
     </div>
-    <div id="done-msg">
-        <h1>1</h1>
-        <h1>Nice</h1>
+    <div id="end-msg">
+        <p>streak</p>
+        <p>NICE!</p>
     </div>
-    <h1 id="streak-counter" class="floating-h1">1</h1>
-    <h1 id="lives-counter" class="floating-h1">| | |</h1>
 </body>
 <script src="./public/javascript/index.js"></script>
 </html>

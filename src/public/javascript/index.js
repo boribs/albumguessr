@@ -6,35 +6,71 @@ const FAIL_MESSAGES = [
     ":/",
 ];
 
-const textInput = document.getElementById("input");
-const cover = document.getElementById("cover");
-const endMessage = document.getElementById("done-msg");
-const inputSubmitDiv = document.getElementById("input-submit-div");
-const streakCounter = document.getElementById("streak-counter");
-const livesCounter = document.getElementById("lives-counter");
-
-document.getElementById("submit").onclick = submit;
-textInput.addEventListener("keydown", (event) => {
-    if (event.key === "Enter") {
-        submit();
-    }
-});
-
 const NAME_THRESHOLD = 3;
 var albumName = null;
 var albums = null;
 var failed = false;
 var streak = 0;
 var lives = 3;
+var done = false;
 
-fetch(location.origin + "/covers/covers.json")
-    .then(re => re.json())
-    .then(json => {
-        shuffle(json);
-        albums = json;
-        nextAlbum();
-    });
+const textInput = document.getElementById("input");
+const cover = document.getElementById("cover");
+const endMessage = document.getElementById("end-msg");
+const inputSubmitDiv = document.getElementById("input-submit-div");
+const submitButton = document.getElementById("submit");
+// const streakCounter = document.getElementById("streak-counter");
 
+submitButton.onclick = start;
+
+textInput.addEventListener("keydown", (event) => {
+    if (event.key === "Enter") {
+        submit();
+    }
+});
+
+/**
+ * Enables the text input and changes the button's text.
+ * Also triggers fetching the album covers and starting the game.
+ */
+function start() {
+    submitButton.children[0].innerHTML = "SUBMIT";
+    textInput.disabled = false;
+    reset();
+
+    submitButton.onclick = function (_) {
+        if (lives == 0 || done) {
+            reset();
+        } else {
+            submit();
+        }
+    }
+}
+
+/**
+ * Game entrypoint. Sets every parameter to their starting values.
+ */
+function reset() {
+    albumName = null;
+    albums = null;
+    failed = false;
+    streak = 0;
+    lives = 3;
+    done = false;
+
+    endMessage.style.opacity = 0;
+    textInput.style.opacity = 1;
+    submitButton.children[0].innerHTML = "SUBMIT";
+    endMessage.children[0].innerHTML = "";
+
+    fetch(location.origin + "/covers/covers.json")
+        .then(re => re.json())
+        .then(json => {
+            shuffle(json);
+            albums = json;
+            nextAlbum();
+        });
+}
 
 /**
  * Submits the user's input. If correct, advances to the next round, otherwise
@@ -54,6 +90,7 @@ function submit() {
 
     const comp = checkSimilarity(input, albumName);
     if (comp < NAME_THRESHOLD) {
+        ++streak;
         nextAlbum();
     } else {
         failed = (--lives) == 0;
@@ -76,10 +113,6 @@ function displayError() {
     };
 
     inputSubmitDiv.animate(WIGGLE, WIGGLE_TIMING);
-    livesCounter.innerHTML = "";
-    for (var i = 0; i < lives; ++i) {
-        livesCounter.innerHTML += "| ";
-    }
 
     if (failed) {
         displayEnd(false);
@@ -92,14 +125,22 @@ function displayError() {
  * @param {boolean} win
  */
 function displayEnd(win) {
-    if (!win) {
+    done = true;
+
+    if (win) {
+        endMessage.children[1].innerHTML = "NICE!";
+    } else {
         endMessage.children[1].innerHTML = FAIL_MESSAGES[Math.floor(Math.random() * FAIL_MESSAGES.length)];
     }
 
     cover.style.opacity = 0;
     endMessage.style.opacity = 1;
-    inputSubmitDiv.style.opacity = 0;
-    streakCounter.style.opacity = 0;
+    endMessage.children[0].innerHTML = "STREAK: " + streak;
+    textInput.style.opacity = 0;
+    submitButton.children[0].innerHTML = "PLAY AGAIN";
+
+    // TODO: add streak counter
+    // TODO: add live counter
 }
 
 /**
@@ -148,11 +189,10 @@ function nextAlbum() {
         return;
     }
 
-    endMessage.children[0].innerHTML = ++streak;
-    streakCounter.innerHTML = streak;
+    // streakCounter.innerHTML = streak;
 
     const FADEOUTIN = [
-        { opacity: 1 },
+        { opacity: cover.style.opacity },
         { opacity: 0 },
         { opacity: 1 },
     ];
@@ -161,7 +201,9 @@ function nextAlbum() {
         iterations: 1,
     };
 
+    // TODO: Split animation
     cover.animate(FADEOUTIN, TIMING);
+    cover.style.opacity = 1;
 
     setTimeout(() => {
         cover.src = location.origin + "/covers/pixelated/" + albumData.filename;
