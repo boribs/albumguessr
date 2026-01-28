@@ -20,13 +20,7 @@ const inputSubmitDiv = document.getElementById("input-submit-div");
 const submitButton = document.getElementById("submit");
 // const streakCounter = document.getElementById("streak-counter");
 
-submitButton.onclick = function (_) {
-    if (lives == 0) {
-        reset();
-    } else {
-        submit();
-    }
-}
+submitButton.onclick = start;
 
 textInput.addEventListener("keydown", (event) => {
     if (event.key === "Enter") {
