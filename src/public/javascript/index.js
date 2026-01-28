@@ -12,6 +12,7 @@ var albums = null;
 var failed = false;
 var streak = 0;
 var lives = 3;
+var done = false;
 
 const textInput = document.getElementById("input");
 const cover = document.getElementById("cover");
@@ -38,9 +39,8 @@ function start() {
     reset();
 
     submitButton.onclick = function (_) {
-        if (lives == 0) {
+        if (lives == 0 || done) {
             reset();
-            // TODO: or done
         } else {
             submit();
         }
@@ -56,6 +56,7 @@ function reset() {
     failed = false;
     streak = 0;
     lives = 3;
+    done = false;
 
     endMessage.style.opacity = 0;
     textInput.style.opacity = 1;
@@ -124,6 +125,8 @@ function displayError() {
  * @param {boolean} win
  */
 function displayEnd(win) {
+    done = true;
+
     if (win) {
         endMessage.children[1].innerHTML = "NICE!";
     } else {
@@ -198,6 +201,7 @@ function nextAlbum() {
         iterations: 1,
     };
 
+    // TODO: Split animation
     cover.animate(FADEOUTIN, TIMING);
     cover.style.opacity = 1;
 
