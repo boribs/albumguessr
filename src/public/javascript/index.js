@@ -27,21 +27,31 @@ textInput.addEventListener("keydown", (event) => {
     }
 });
 
-const NAME_THRESHOLD = 3;
-var albumName = null;
-var albums = null;
-var failed = false;
-var streak = 0;
-var lives = 3;
+/**
+ * Game entrypoint. Sets every parameter to their starting values.
+ */
+function reset() {
+    albumName = null;
+    albums = null;
+    failed = false;
+    streak = -1;
+    lives = 3;
 
-fetch(location.origin + "/covers/covers.json")
-    .then(re => re.json())
-    .then(json => {
-        shuffle(json);
-        albums = json;
-        nextAlbum();
-    });
+    endMessage.style.opacity = 0;
+    textInput.style.opacity = 1;
+    submitButton.children[0].innerHTML = "SUBMIT";
+    endMessage.children[0].innerHTML = "";
 
+    fetch(location.origin + "/covers/covers.json")
+        .then(re => re.json())
+        .then(json => {
+            shuffle(json);
+            albums = json;
+            nextAlbum();
+        });
+}
+
+reset();
 
 /**
  * Submits the user's input. If correct, advances to the next round, otherwise
