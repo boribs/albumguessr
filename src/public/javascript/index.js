@@ -113,7 +113,9 @@ function displayError() {
  * @param {boolean} win
  */
 function displayEnd(win) {
-    if (!win) {
+    if (win) {
+        endMessage.children[1].innerHTML = "NICE!";
+    } else {
         endMessage.children[1].innerHTML = FAIL_MESSAGES[Math.floor(Math.random() * FAIL_MESSAGES.length)];
     }
 
