@@ -1,3 +1,4 @@
 covers/abstract/**
-covers/pixelated/**
+# covers/pixelated/**
 covers/unmodified/**
+.env
