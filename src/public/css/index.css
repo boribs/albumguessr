@@ -111,6 +111,12 @@ p {
     -webkit-user-select: none;
     user-select: none;
 }
+
+#submit:active p {
+    background: #9501FF;
+    background: linear-gradient(160deg, #a439c8, #1e20bb);
+
+    text-shadow: 2px 3px black;
 }
 
 #end-msg {
