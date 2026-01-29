@@ -107,6 +107,10 @@ p {
     font-weight: bold;
 
     text-shadow: 2px 3px #5511bb;
+
+    -webkit-user-select: none;
+    user-select: none;
+}
 }
 
 #end-msg {
