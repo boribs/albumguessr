@@ -29,6 +29,10 @@ textInput.addEventListener("keydown", (event) => {
     }
 });
 
+cover.onload = function() {
+    cover.style.opacity = 1;
+};
+
 /**
  * Enables the text input and changes the button's text.
  * Also triggers fetching the album covers and starting the game.
@@ -189,26 +193,12 @@ function nextAlbum() {
         return;
     }
 
-    // streakCounter.innerHTML = streak;
-
-    const FADEOUTIN = [
-        { opacity: cover.style.opacity },
-        { opacity: 0 },
-        { opacity: 1 },
-    ];
-    const TIMING = {
-        duration: 300,
-        iterations: 1,
-    };
-
-    // TODO: Split animation
-    cover.animate(FADEOUTIN, TIMING);
-    cover.style.opacity = 1;
+    cover.style.opacity = 0;
 
     setTimeout(() => {
         cover.src = location.href + "/covers/pixelated/" + albumData.filename;
         albumName = albumData.name;
-    }, TIMING.duration / 2);
+    }, 150);
 }
 
 /**
